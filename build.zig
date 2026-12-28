@@ -67,10 +67,8 @@ pub fn build(b: *std.Build) !void {
     addLibraryPath(b, lib);
 
     if (target.result.os.tag == .windows) {
-        module.linkSystemLibrary("sdkencryptedappticket64", .{});
         module.linkSystemLibrary("steam_api64", .{});
     } else {
-        module.linkSystemLibrary("sdkencryptedappticket", .{ .needed = true, .preferred_link_mode = .dynamic });
         module.linkSystemLibrary("steam_api", .{ .needed = true, .preferred_link_mode = .dynamic });
     }
 
